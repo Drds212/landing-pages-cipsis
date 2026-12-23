@@ -585,8 +585,6 @@ body {
   .video-container {
     height: 250px;
     max-width: 95%;
+    border-radius: 12px;
   }
-    .video-container {
-      border-radius: 12px;
-    }
   }
