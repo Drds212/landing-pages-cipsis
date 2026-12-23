@@ -351,7 +351,8 @@ header.scrolled .hamburger span { background: var(--navy); }
 }
 
 .stat-cipsip:hover .cipsip-img-popup,
-.cipsip-preview-trigger:hover .cipsip-img-popup {
+.cipsip-preview-trigger:hover .cipsip-img-popup,
+.cipsip-preview-trigger.open .cipsip-img-popup {
   opacity: 1;
   pointer-events: all;
   transform: translateX(-50%) translateY(0) scale(1);
@@ -376,6 +377,7 @@ header.scrolled .hamburger span { background: var(--navy); }
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid rgba(0,194,184,0.3);
+  cursor: zoom-in;
 }
 
 .cipsip-popup-img {
@@ -429,24 +431,41 @@ header.scrolled .hamburger span { background: var(--navy); }
     position: static !important; 
   }
 
-  /* 4. Acomodamos el punto como un francotirador debajo del 100% */
+  /* 4. Acomodamos el punto centrado debajo de la columna derecha */
   .cipsip-preview-trigger {
     position: absolute !important;
     top: auto !important;
-    bottom: 20px; /* Ajusta este valor si necesitas que suba o baje un poquito */
-    
-    /* El 75% es exactamente el centro de la columna derecha (debajo del 100%) */
-    left: 75% !important; 
+    bottom: 14px;
+    left: 75% !important;
     right: auto !important;
-    transform: translateX(29vw) !important;
+    width: 28px;
+    height: 28px;
+    transform: translateX(-50%) !important;
   }
 
-  /* 5. Ajustes del popup para celular */
+  .cipsip-hint-dot {
+    position: static;
+  }
+
+  /* 5. Popup alineado encima del punto sin salirse de la pantalla */
   .cipsip-img-popup {
-    width: 250px;
+    width: min(260px, 84vw);
     left: auto;
-    right: -45px;
-    transform: translateX(-50%) translateY(8px) scale(0.95);
+    right: -22px;
+    bottom: calc(100% + 10px);
+    transform: translateY(8px) scale(0.95);
+  }
+
+  .stat-cipsip:hover .cipsip-img-popup,
+  .cipsip-preview-trigger:hover .cipsip-img-popup,
+  .cipsip-preview-trigger.open .cipsip-img-popup {
+    transform: translateY(0) scale(1);
+  }
+
+  .cipsip-img-popup::after {
+    left: auto;
+    right: 26px;
+    transform: none;
   }
 
   .cipsip-popup-img {
@@ -456,6 +475,81 @@ header.scrolled .hamburger span { background: var(--navy); }
   .stat-cipsip::after {
     display: none !important;
   }
+}
+
+/* ====== LIGHTBOX PARA DIAGRAMA CIP/SIP ====== */
+.cipsip-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(7, 16, 43, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.cipsip-lightbox[hidden] {
+  display: none;
+}
+
+.cipsip-lightbox-box {
+  position: relative;
+  max-width: 960px;
+  width: 100%;
+  background: var(--navy);
+  border: 1px solid rgba(0, 194, 184, 0.35);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cipsip-lightbox-close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(7, 16, 43, 0.85);
+  color: var(--white);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cipsip-lightbox-close:hover {
+  background: var(--teal);
+  transform: scale(1.06);
+}
+
+.cipsip-lightbox-img {
+  width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  display: block;
+}
+
+.cipsip-lightbox-caption {
+  color: var(--teal);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
 }
 
 /* ====== PROVEEDORES ====== */
@@ -990,7 +1084,7 @@ header.scrolled .hamburger span { background: var(--navy); }
 @media (max-width: 768px) {
   header { padding: 10px 20px; }
   header.scrolled { padding: 8px 20px; }
-  .hero { height: 60vh; min-height: 540px; }
+  .hero { height: 100dvh; min-height: 100vh; }
   .hero-title { font-size: clamp(2.6rem, 9vw, 3.8rem); }
   .hero-subtitle { font-size: 0.95rem; }
   .hero-btn-primary, .hero-btn-ghost { font-size: 0.88rem; padding: 0.85rem 1.9rem; }
@@ -1015,7 +1109,7 @@ header.scrolled .hamburger span { background: var(--navy); }
   header { padding: 10px 16px; }
   .logo-cipsistem img,
   .logo-cipsistem video { height: 28px; }
-  .hero { height: 60vh; min-height: 520px; }
+  .hero { height: 100dvh; min-height: 100vh; }
   .hero-content { padding: 0 18px; padding-top: 80px; width: 100%; max-width: 100%; }
   .hero-title { font-size: clamp(2.4rem, 10vw, 3.2rem); line-height: 1.0; }
   .hero-subtitle { font-size: 0.88rem; padding: 0.8rem 1rem; }

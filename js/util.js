@@ -116,3 +116,70 @@ function loadVideo(element, videoId) {
   }
 }
 window.loadVideo = loadVideo;
+
+/* ---- 7. Popup y Lightbox para diagrama CIP/SIP ---- */
+(function initCipsipLightbox() {
+  function setup() {
+    var trigger = document.querySelector('.cipsip-preview-trigger');
+    var dot = document.querySelector('.cipsip-hint-dot');
+    var popupInner = document.querySelector('.cipsip-popup-inner');
+    var lightbox = document.getElementById('cipsipLightbox');
+    var closeBtn = document.getElementById('cipsipLightboxClose');
+    if (!trigger || !lightbox) return;
+
+    function openLightbox(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      trigger.classList.remove('open');
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    if (dot) {
+      dot.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        trigger.classList.toggle('open');
+      });
+    }
+
+    if (popupInner) {
+      popupInner.addEventListener('click', openLightbox);
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeLightbox);
+    }
+
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!trigger.contains(e.target)) {
+        trigger.classList.remove('open');
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !lightbox.hidden) {
+        closeLightbox();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup);
+  } else {
+    setup();
+  }
+})();
