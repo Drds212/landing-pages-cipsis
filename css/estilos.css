@@ -248,7 +248,7 @@ header.scrolled .hamburger span { background: var(--navy); }
   z-index: -1;
   pointer-events: none;
 }
-.hero-content { position: relative; z-index: 2; padding: 0 7vw; max-width: 900px; padding-top: 70px; animation: heroFadeUp 1s ease both; }
+.hero-content { position: relative; z-index: 2; padding: 0 7vw; max-width: 920px; padding-top: 70px; animation: heroFadeUp 1s ease both; }
 
 @keyframes heroFadeUp {
   from { opacity: 0; transform: translateY(28px); }
@@ -258,7 +258,10 @@ header.scrolled .hamburger span { background: var(--navy); }
 .hero-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(5.2rem, 8vw, 8.2rem); line-height: 0.92; color: var(--white); letter-spacing: -0.01em; margin-bottom: 1.6rem; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45); animation: heroFadeUp 1s 0.2s ease both; opacity: 0; }
 .hero-line { display: block; }
 .hero-accent { color: var(--teal); }
-.hero-subtitle { color: #f0f9ff; font-size: clamp(1.2rem, 1.5vw, 1.45rem); font-weight: 500; line-height: 1.6; width: fit-content; max-width: 580px; margin-bottom: 2.3rem; animation: heroFadeUp 1s 0.32s ease both; opacity: 0; background: rgba(7, 16, 43, 0.18); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); border-left: 4px solid var(--teal); padding: 1rem 1.4rem; border-radius: 0 10px 10px 0; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); }
+.hero-subtitle { display: flex; align-items: center; gap: 1.35rem; color: #f0f9ff; font-size: clamp(1.12rem, 1.35vw, 1.35rem); font-weight: 500; line-height: 1.55; width: fit-content; max-width: 840px; margin-bottom: 2.3rem; animation: heroFadeUp 1s 0.32s ease both; opacity: 0; background: rgba(7, 16, 43, 0.28); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.12); padding: 1rem 1.5rem; border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); }
+.hero-subtitle-logo { height: clamp(38px, 3.6vw, 48px); width: auto; flex-shrink: 0; border-radius: 999px; display: block; transform: scale(1.18); transform-origin: center; }
+.hero-subtitle-divider { width: 2px; align-self: stretch; min-height: 44px; background: linear-gradient(to bottom, rgba(0, 194, 184, 0.2), var(--teal), rgba(0, 194, 184, 0.2)); border-radius: 999px; flex-shrink: 0; }
+.hero-subtitle-text { margin: 0; max-width: 500px; }
 .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; animation: heroFadeUp 1s 0.44s ease both; opacity: 0; }
 
 .hero-btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--teal); color: var(--white); font-family: var(--font-body); font-weight: 700; font-size: 1rem; letter-spacing: 0.04em; padding: 1rem 2.25rem; border-radius: var(--radius-md); transition: all var(--transition); box-shadow: 0 4px 20px rgba(0,194,184,0.38); }
@@ -425,17 +428,17 @@ header.scrolled .hamburger span { background: var(--navy); }
     text-align: center;
   }
 
-  /* 3. Liberamos el punto */
+  /* 3. Liberamos el punto (transform: none evita que ScrollReveal atrape position: absolute) */
   .stat-cipsip {
-    /* ¡TRUCO 2! Esto le quita la "correa" al punto turquesa para que pueda volar a la derecha */
-    position: static !important; 
+    position: static !important;
+    transform: none !important;
   }
 
   /* 4. Acomodamos el punto centrado debajo de la columna derecha */
   .cipsip-preview-trigger {
     position: absolute !important;
     top: auto !important;
-    bottom: 14px;
+    bottom: 7px;
     left: 75% !important;
     right: auto !important;
     width: 28px;
@@ -1042,7 +1045,7 @@ header.scrolled .hamburger span { background: var(--navy); }
   .footer-bottom { max-width: 1400px; }
   .hero-content { max-width: 980px; }
   .hero-title { font-size: clamp(6.2rem, 7.5vw, 9rem); }
-  .hero-subtitle { font-size: 1.45rem; max-width: 600px; }
+  .hero-subtitle { font-size: 1.4rem; max-width: 820px; }
 }
 
 @media (max-width: 1024px) {
@@ -1052,7 +1055,8 @@ header.scrolled .hamburger span { background: var(--navy); }
   .hamburger { display: flex; }
   .hero-content { padding: 0 5vw; padding-top: 80px; }
   .hero-title { font-size: clamp(2.8rem, 7vw, 4.5rem); }
-  .hero-subtitle { font-size: 1.05rem; max-width: 460px; padding: 1rem 1.5rem; }
+  .hero-subtitle { font-size: 0.95rem; max-width: 620px; padding: 0.9rem 1.25rem; gap: 1rem; }
+  .hero-subtitle-logo { height: 34px; transform: none; }
   .nosotros-container { grid-template-columns: 1fr; padding: 0 32px; gap: 3rem; }
   .nosotros-img { height: 360px; }
   .nosotros-img-badge { right: 1rem; bottom: -1rem; }
@@ -1085,7 +1089,7 @@ header.scrolled .hamburger span { background: var(--navy); }
   header { padding: 10px 20px; }
   header.scrolled { padding: 8px 20px; }
   .hero { height: 100dvh; min-height: 100vh; }
-  .hero-title { font-size: clamp(2.6rem, 9vw, 3.8rem); }
+  .hero-title { font-size: clamp(4.2rem, 15vw, 5.4rem); }
   .hero-subtitle { font-size: 0.95rem; }
   .hero-btn-primary, .hero-btn-ghost { font-size: 0.88rem; padding: 0.85rem 1.9rem; }
   .nosotros { padding: 4rem 0; }
@@ -1111,8 +1115,10 @@ header.scrolled .hamburger span { background: var(--navy); }
   .logo-cipsistem video { height: 28px; }
   .hero { height: 100dvh; min-height: 100vh; }
   .hero-content { padding: 0 18px; padding-top: 80px; width: 100%; max-width: 100%; }
-  .hero-title { font-size: clamp(2.4rem, 10vw, 3.2rem); line-height: 1.0; }
-  .hero-subtitle { font-size: 0.88rem; padding: 0.8rem 1rem; }
+  .hero-title { font-size: clamp(4.2rem, 17vw, 5.2rem); line-height: 0.94; }
+  .hero-subtitle { flex-direction: column; align-items: flex-start; gap: 0.7rem; font-size: 0.88rem; padding: 0.85rem 1rem; max-width: 100%; }
+  .hero-subtitle-logo { height: 30px; transform: none; }
+  .hero-subtitle-divider { width: 48px; height: 2px; min-height: 0; align-self: auto; background: linear-gradient(to right, var(--teal), rgba(0, 194, 184, 0.2)); }
   .hero-actions { flex-direction: column; gap: 0.75rem; }
   .hero-btn-primary, .hero-btn-ghost { width: 100%; justify-content: center; }
   .nosotros { padding: 3rem 0; }
@@ -1155,7 +1161,7 @@ header.scrolled .hamburger span { background: var(--navy); }
 }
 
 @media (max-width: 380px) {
-  .hero-title { font-size: clamp(2rem, 11vw, 2.8rem); }
+  .hero-title { font-size: clamp(3.6rem, 16vw, 4.4rem); }
   .nosotros-stats { flex-direction: column; gap: 1rem; }
   .cip-fluid-stat-row { flex-direction: column; gap: 0.8rem; }
   .cip-fs-div { width: 40px; height: 1px; }
