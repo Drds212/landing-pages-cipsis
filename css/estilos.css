@@ -451,7 +451,7 @@ header.scrolled .hamburger span { background: var(--navy); }
   .cipsip-img-popup {
     width: min(260px, 84vw);
     left: auto;
-    right: -22px;
+    right: -80px;
     bottom: calc(100% + 10px);
     transform: translateY(8px) scale(0.95);
   }
@@ -464,7 +464,7 @@ header.scrolled .hamburger span { background: var(--navy); }
 
   .cipsip-img-popup::after {
     left: auto;
-    right: 26px;
+    right: 84px;
     transform: none;
   }
 
